@@ -1206,9 +1206,6 @@ function clearCompare(type) {
 }
 
 function initCompare() {
-    const dock = document.getElementById('compareDock');
-    if (!dock) return;
-
     document.addEventListener('click', (e) => {
         const compareBtn = e.target.closest('[data-compare-type][data-compare-name]');
         if (compareBtn) {
