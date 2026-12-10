@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeloMoto Аркада — прокатись по полям, городу и трассам</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/game.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="game-page">
+    <header class="header">
+        <nav class="nav container">
+            <div class="nav__logo">
+                <a href="index.html" class="nav__logo-link"><h2><span class="logo-accent">Velo</span>Moto</h2></a>
+            </div>
+            <ul class="nav__menu" id="navMenu">
+                <li class="nav__item"><a href="index.html" class="nav__link">Главная</a></li>
+                <li class="nav__item"><a href="index.html#catalog" class="nav__link">Каталог</a></li>
+                <li class="nav__item"><a href="index.html#bikes" class="nav__link">Велосипеды</a></li>
+                <li class="nav__item"><a href="index.html#motos" class="nav__link">Мотоциклы</a></li>
+                <li class="nav__item"><a href="game.html" class="nav__link nav__link--active">Игра</a></li>
+                <li class="nav__item"><a href="index.html#cta" class="nav__link nav__link--cta">Заказать</a></li>
+            </ul>
+            <div class="nav__toggle" id="navToggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="game-main">
+        <section class="game-shell" id="gameShell">
+            <canvas id="gameCanvas" aria-label="Игровое поле"></canvas>
+
+            <div class="game-hud" id="gameHud" hidden>
+                <div class="hud-top">
+                    <div class="hud-pill hud-pill--vehicle">
+                        <i class="fas fa-motorcycle"></i>
+                        <span id="hudVehicle">—</span>
+                    </div>
+                    <div class="hud-pill hud-pill--env">
+                        <i class="fas fa-map-location-dot"></i>
+                        <span id="hudEnv">—</span>
+                    </div>
+                    <div class="hud-actions">
+                        <button type="button" id="soundBtn" class="hud-btn" aria-label="Включить или выключить звук">
+                            <i class="fas fa-volume-high"></i>
+                        </button>
+                        <button type="button" id="pauseBtn" class="hud-btn" aria-label="Пауза">
+                            <i class="fas fa-pause"></i>
+                        </button>
+                        <button type="button" id="menuBtn" class="hud-btn" aria-label="Вернуться в меню">
+                            <i class="fas fa-house"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hud-bottom">
+                    <div class="hud-speed">
+                        <div class="hud-speed__value"><span id="hudSpeed">0</span><small>км/ч</small></div>
+                        <div class="hud-speed__bar"><i id="hudSpeedBar"></i></div>
+                    </div>
+
+                    <div class="hud-stats">
+                        <div class="hud-stat" title="Собрано флагов">
+                            <i class="fas fa-flag"></i>
+                            <span id="hudFlags">0</span>
+                        </div>
+                        <div class="hud-stat" title="Время заезда">
+                            <i class="fas fa-stopwatch"></i>
+                            <span id="hudTimer">00:00</span>
+                        </div>
+                    </div>
+
+                    <div class="hud-minimap-wrap">
+                        <canvas class="hud-minimap" id="minimap" width="150" height="150"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="touch-controls" id="touchControls" hidden>
+                <div class="touch-controls__left">
+                    <button type="button" class="touch-btn" data-control="left" aria-label="Влево"><i class="fas fa-arrow-left"></i></button>
+                    <button type="button" class="touch-btn" data-control="right" aria-label="Вправо"><i class="fas fa-arrow-right"></i></button>
+                </div>
+                <div class="touch-controls__right">
+                    <button type="button" class="touch-btn touch-btn--hand" data-control="hand" aria-label="Ручник"><i class="fas fa-fire"></i></button>
+                    <button type="button" class="touch-btn" data-control="brake" aria-label="Тормоз"><i class="fas fa-hand"></i></button>
+                    <button type="button" class="touch-btn touch-btn--gas" data-control="gas" aria-label="Газ"><i class="fas fa-arrow-up"></i></button>
+                </div>
+            </div>
+
+            <div class="game-menu" id="gameMenu">
+                <div class="game-menu__card">
+                    <div class="game-menu__head">
+                        <span class="game-menu__kicker"><i class="fas fa-flag-checkered"></i> VeloMoto Аркада</span>
+                        <h1 class="game-menu__title">Прокатись по полям, городу и трассам</h1>
+                        <p class="game-menu__subtitle">Выбери любую технику из каталога и локацию. Собирай флаги, лови дрифт и почувствуй драйв.</p>
+                    </div>
+
+                    <div class="game-menu__section">
+                        <div class="game-menu__section-head">
+                            <h2><i class="fas fa-list"></i> Техника</h2>
+                            <div class="game-tabs" id="vehicleTabs" role="tablist"></div>
+                        </div>
+                        <div class="vehicle-grid" id="vehicleGrid"></div>
+                    </div>
+
+                    <div class="game-menu__section">
+                        <div class="game-menu__section-head">
+                            <h2><i class="fas fa-map-location-dot"></i> Локация</h2>
+                        </div>
+                        <div class="environment-grid" id="environmentGrid"></div>
+                    </div>
+
+                    <div class="game-menu__footer">
+                        <div class="game-menu__selected">
+                            <span>Выбрано</span>
+                            <strong id="selectedLabel">—</strong>
+                        </div>
+                        <button type="button" class="btn btn--primary game-start" id="startBtn">
+                            <i class="fas fa-play"></i>
+                            <span>Начать заезд</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-pause" id="pauseOverlay" hidden>
+                <div class="game-pause__card">
+                    <span class="game-pause__kicker"><i class="fas fa-pause"></i> Пауза</span>
+                    <h2>Заезд на паузе</h2>
+                    <p>Можно продолжить или вернуться в меню и сменить технику либо локацию.</p>
+                    <div class="game-pause__actions">
+                        <button type="button" class="btn btn--primary" id="resumeBtn"><i class="fas fa-play"></i> Продолжить</button>
+                        <button type="button" class="btn btn--secondary" id="pauseMenuBtn"><i class="fas fa-list"></i> В меню</button>
+                    </div>
+                    <p class="game-pause__hint">Esc — продолжить · R — сброс · M — звук</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="game-help container">
+            <div class="game-help__grid">
+                <article class="game-help__card">
+                    <i class="fas fa-keyboard"></i>
+                    <h3>Управление</h3>
+                    <p><kbd>W</kbd><kbd>↑</kbd> — газ · <kbd>S</kbd><kbd>↓</kbd> — тормоз/назад · <kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> — руль · <kbd>Space</kbd> — ручник · <kbd>R</kbd> — сброс · <kbd>Esc</kbd> — пауза</p>
+                </article>
+                <article class="game-help__card">
+                    <i class="fas fa-location-dot"></i>
+                    <h3>Четыре локации</h3>
+                    <p>Бескрайние поля, городские кварталы, замкнутая мотокроссная трасса с трамплинами и лесные трейлы с извилистой тропой.</p>
+                </article>
+                <article class="game-help__card">
+                    <i class="fas fa-flag-checkered"></i>
+                    <h3>Собирай флаги</h3>
+                    <p>В каждой локации появляются светящиеся флаги. Проезжай через них, чтобы набрать очки и продолжить заезд без остановки.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__bottom">
+                <p class="footer__copy">&copy; 2026 VeloMoto. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/game.js"></script>
+</body>
+</html>

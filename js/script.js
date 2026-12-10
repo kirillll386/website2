@@ -184,6 +184,93 @@ const motos = [
     }
 ];
 
+const dirtBikes = [
+    {
+        name: 'Santa Cruz Jackal',
+        type: 'Дерт-байк',
+        description: 'Алюминиевая рама для дёрт-джампинга и памп-треков. Короткие перья и низкая посадка для максимальной управляемости в воздухе.',
+        price: '189 000 ₽',
+        specs: {
+            'Рама': 'Алюминий',
+            'Ход вилки': '100 мм',
+            'Колёса': '26"',
+            'Тормоза': 'Дисковые гидравлические',
+            'Класс': 'Dirt Jump',
+            'Вес': '11.9 кг'
+        }
+    },
+    {
+        name: 'NS Bikes Movement 2',
+        type: 'Дерт-байк',
+        description: 'Прочный и лёгкий дёрт-байк для прыжков и улицы. Надёжные компоненты и агрессивная геометрия для уверенных трюков.',
+        price: '135 000 ₽',
+        specs: {
+            'Рама': 'Алюминий 6061',
+            'Ход вилки': '100 мм',
+            'Колёса': '26"',
+            'Тормоза': 'Дисковые механические',
+            'Класс': 'Dirt Jump',
+            'Вес': '12.4 кг'
+        }
+    },
+    {
+        name: 'Dartmoor Quinnie',
+        type: 'Дерт-байк',
+        description: 'Популярный дёрт-байк с отточенной геометрией для памп-треков и джампинга. Отличный выбор для прогресса в трюках.',
+        price: '99 000 ₽',
+        specs: {
+            'Рама': 'Алюминий',
+            'Ход вилки': '100 мм',
+            'Колёса': '26"',
+            'Тормоза': 'Дисковые механические',
+            'Класс': 'Dirt Jump',
+            'Вес': '12.8 кг'
+        }
+    },
+    {
+        name: 'Commencal Absolut SX',
+        type: 'Дерт-байк',
+        description: 'Спортивный дёрт-байк для соревнований и скейтпарков. Жёсткая рама и сбалансированная подвеска вилки для стабильных приземлений.',
+        price: '165 000 ₽',
+        specs: {
+            'Рама': 'Алюминий 6061',
+            'Ход вилки': '100 мм',
+            'Колёса': '26"',
+            'Тормоза': 'Дисковые гидравлические',
+            'Класс': 'Dirt Jump',
+            'Вес': '11.6 кг'
+        }
+    },
+    {
+        name: 'Marin Alcatraz',
+        type: 'Дерт-байк',
+        description: 'Дёрт-байк для города и памп-треков с прочной рамой и предсказуемым поведением. Создан для прыжков и трюков.',
+        price: '128 000 ₽',
+        specs: {
+            'Рама': 'Алюминий',
+            'Ход вилки': '100 мм',
+            'Колёса': '26"',
+            'Тормоза': 'Дисковые механические',
+            'Класс': 'Dirt Jump',
+            'Вес': '12.1 кг'
+        }
+    },
+    {
+        name: 'Polygon Trid ZZ',
+        type: 'Дерт-байк',
+        description: 'Доступный дёрт-байк для первых прыжков и освоения памп-треков. Надёжная конструкция и удобная посадка.',
+        price: '79 000 ₽',
+        specs: {
+            'Рама': 'Алюминий',
+            'Ход вилки': '100 мм',
+            'Колёса': '26"',
+            'Тормоза': 'Дисковые механические',
+            'Класс': 'Dirt Jump',
+            'Вес': '13.0 кг'
+        }
+    }
+];
+
 // Техника вне каталога — для подбора по бюджету
 const extraBikes = [
     {
@@ -612,6 +699,7 @@ function formatPrice(value) {
 
 const typeConfig = {
     bike: { label: 'Велосипед', icon: 'bicycle', tagClass: 'picker-item__tag--bike', cardClass: 'card__type--bike' },
+    dirt: { label: 'Дерт-байк', icon: 'bicycle', tagClass: 'picker-item__tag--dirt', cardClass: 'card__type--dirt' },
     moto: { label: 'Мотоцикл', icon: 'motorcycle', tagClass: 'picker-item__tag--moto', cardClass: 'card__type--moto' },
     emoto: { label: 'Электро-мотоцикл', icon: 'motorcycle', tagClass: 'picker-item__tag--emoto', cardClass: 'card__type--emoto' },
     emtb: { label: 'Электро-МТБ', icon: 'bicycle', tagClass: 'picker-item__tag--emtb', cardClass: 'card__type--emtb' },
@@ -622,6 +710,8 @@ function getPickerPool(type) {
     switch (type) {
         case 'moto':
             return motos.concat(extraMotos);
+        case 'dirt':
+            return dirtBikes;
         case 'emoto':
             return electricMotos;
         case 'emtb':
@@ -794,12 +884,12 @@ const pickerState = {
     budget: 0
 };
 
-function renderCards(items, containerId, type) {
+function renderCards(items, containerId, type, emptyMessage) {
     const container = document.getElementById(containerId);
     if (!container) return;
     
     if (items.length === 0) {
-        container.innerHTML = '<p style="text-align: center; color: #666; grid-column: 1/-1;">Информация будет добавлена</p>';
+        container.innerHTML = `<p style="text-align: center; color: #666; grid-column: 1/-1;">${escapeHtml(emptyMessage || 'Информация будет добавлена')}</p>`;
         return;
     }
     
@@ -845,6 +935,98 @@ function renderCards(items, containerId, type) {
             }, index * 100);
         });
     }, 100);
+}
+
+const catalogSections = {
+    'emotos-list': { items: electricMotos, type: 'emoto' },
+    'emtb-list': { items: electricMTBs, type: 'emtb' },
+    'escooters-list': { items: electricScooters, type: 'escooter' },
+    'dirt-list': { items: dirtBikes, type: 'dirt' },
+    'bikes-list': { items: bikes, type: 'bike' },
+    'motos-list': { items: motos, type: 'moto' }
+};
+
+const filterState = {};
+
+const priceRanges = [
+    { value: 'all', label: 'Все' },
+    { value: 'up-50', label: 'до 50к', min: 0, max: 50000 },
+    { value: '50-60', label: '50–60к', min: 50001, max: 60000 },
+    { value: '60-100', label: '60–100к', min: 60001, max: 100000 },
+    { value: '100-200', label: '100–200к', min: 100001, max: 200000 },
+    { value: '200-300', label: '200–300к', min: 200001, max: 300000 },
+    { value: '300-500', label: '300–500к', min: 300001, max: 500000 },
+    { value: '500-700', label: '500–700к', min: 500001, max: 700000 },
+    { value: '700-1000', label: '700к–1М', min: 700001, max: 1000000 },
+    { value: '1000-plus', label: 'от 1М', min: 1000001, max: Infinity }
+];
+
+function isInRange(value, range) {
+    return value >= range.min && value <= range.max;
+}
+
+function getAvailableRanges(items) {
+    return priceRanges.filter((range) => range.value === 'all' || items.some((item) => isInRange(getPriceValue(item), range)));
+}
+
+function getFilteredItems(items, rangeValue) {
+    const range = priceRanges.find((r) => r.value === rangeValue) || priceRanges[0];
+
+    return items
+        .filter((item) => isInRange(getPriceValue(item), range))
+        .sort((a, b) => getPriceValue(a) - getPriceValue(b));
+}
+
+function renderSection(id) {
+    const section = catalogSections[id];
+    if (!section) return;
+
+    const rangeValue = filterState[id] || 'all';
+    const items = getFilteredItems(section.items, rangeValue);
+    const emptyMessage = rangeValue === 'all'
+        ? 'Информация будет добавлена'
+        : 'В этом ценовом диапазоне пока нет моделей';
+
+    renderCards(items, id, section.type, emptyMessage);
+    initScrollAnimations();
+}
+
+function buildFilterControls(group) {
+    const id = group.dataset.sortTarget;
+    const section = catalogSections[id];
+    if (!section) return;
+
+    group.innerHTML = '';
+
+    const label = document.createElement('span');
+    label.className = 'catalog-sort__label';
+    label.innerHTML = '<i class="fas fa-filter"></i> Фильтр по цене';
+    group.appendChild(label);
+
+    const options = document.createElement('div');
+    options.className = 'catalog-sort__options';
+
+    getAvailableRanges(section.items).forEach((range) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'catalog-sort__btn' + (range.value === 'all' ? ' is-active' : '');
+        btn.dataset.filterValue = range.value;
+        btn.textContent = range.label;
+        btn.addEventListener('click', () => {
+            filterState[id] = range.value;
+            options.querySelectorAll('[data-filter-value]').forEach((b) => {
+                b.classList.toggle('is-active', b === btn);
+            });
+            renderSection(id);
+        });
+        options.appendChild(btn);
+    });
+
+    group.appendChild(options);
+}
+
+function initFiltering() {
+    document.querySelectorAll('[data-sort-target]').forEach(buildFilterControls);
 }
 
 function escapeHtml(text) {
@@ -1164,11 +1346,7 @@ function initSmoothScroll() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    renderCards(electricMotos, 'emotos-list', 'emoto');
-    renderCards(electricMTBs, 'emtb-list', 'emtb');
-    renderCards(electricScooters, 'escooters-list', 'escooter');
-    renderCards(bikes, 'bikes-list', 'bike');
-    renderCards(motos, 'motos-list', 'moto');
+    Object.keys(catalogSections).forEach(renderSection);
     initCompare();
     updateCompareUI();
     initMobileMenu();
@@ -1176,6 +1354,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initCounters();
     initSmoothScroll();
     initPicker();
+    initFiltering();
     
     // Re-init animations after cards are rendered
     setTimeout(() => {

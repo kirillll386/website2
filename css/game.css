@@ -1,0 +1,891 @@
+/* ============================================================
+   VeloMoto Arcade — game page styles
+   ============================================================ */
+
+.game-page {
+    background: #06090f;
+    overflow: hidden;
+}
+
+.game-page [hidden] {
+    display: none !important;
+}
+
+.nav__logo-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.nav__link--active {
+    color: #f5f5f5;
+}
+
+.nav__link--active::after {
+    width: 100%;
+}
+
+.game-main {
+    padding-top: 70px;
+}
+
+.game-shell {
+    position: relative;
+    height: calc(100vh - 70px);
+    min-height: 540px;
+    overflow: hidden;
+    background: #0a1018;
+    touch-action: none;
+}
+
+#gameCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* ---------------- HUD ---------------- */
+
+.game-hud {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 14px;
+    font-family: 'Inter', sans-serif;
+}
+
+.hud-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.hud-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(8, 13, 21, 0.72);
+    border: 1px solid rgba(74, 158, 255, 0.28);
+    color: #e9f1ff;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    max-width: 46%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.hud-pill i {
+    color: #4a9eff;
+}
+
+.hud-pill--env i {
+    color: #00d4ff;
+}
+
+.hud-actions {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+    pointer-events: auto;
+}
+
+.hud-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(74, 158, 255, 0.28);
+    background: rgba(8, 13, 21, 0.72);
+    color: #e9f1ff;
+    font-size: 1rem;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: all 0.2s ease;
+}
+
+.hud-btn:hover {
+    background: rgba(74, 158, 255, 0.24);
+    border-color: rgba(74, 158, 255, 0.7);
+    transform: translateY(-2px);
+}
+
+.hud-btn.is-off {
+    color: #6d7c90;
+}
+
+.hud-btn.is-off i::before {
+    content: "\f6a9";
+}
+
+.hud-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.hud-speed {
+    background: rgba(8, 13, 21, 0.72);
+    border: 1px solid rgba(74, 158, 255, 0.28);
+    border-radius: 16px;
+    padding: 10px 16px 12px;
+    min-width: 148px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.hud-speed__value {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    color: #fff;
+}
+
+.hud-speed__value span {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    background: linear-gradient(135deg, #4a9eff, #00d4ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hud-speed__value small {
+    font-size: 0.72rem;
+    color: #8fa4bd;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.hud-speed__bar {
+    margin-top: 8px;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+}
+
+.hud-speed__bar i {
+    display: block;
+    height: 100%;
+    width: 0%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #4a9eff, #00d4ff);
+    transition: width 0.08s linear;
+}
+
+.hud-stats {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.hud-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(8, 13, 21, 0.72);
+    border: 1px solid rgba(74, 158, 255, 0.28);
+    color: #fff;
+    padding: 9px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.hud-stat i {
+    color: #ffb648;
+}
+
+.hud-minimap-wrap {
+    background: rgba(8, 13, 21, 0.72);
+    border: 1px solid rgba(74, 158, 255, 0.28);
+    border-radius: 14px;
+    padding: 6px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.hud-minimap {
+    display: block;
+    width: 138px;
+    height: 138px;
+    border-radius: 9px;
+}
+
+/* ---------------- Menu ---------------- */
+
+.game-menu {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow-y: auto;
+    padding: 22px 16px 28px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(10, 22, 40, 0.6), rgba(4, 7, 12, 0.86));
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+
+.game-menu__card {
+    width: min(1080px, 100%);
+    background: rgba(13, 18, 27, 0.94);
+    border: 1px solid rgba(74, 158, 255, 0.22);
+    border-radius: 22px;
+    padding: 26px 26px 22px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+    animation: menuIn 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes menuIn {
+    from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.game-menu__head {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.game-menu__kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #4a9eff;
+    background: rgba(74, 158, 255, 0.12);
+    border: 1px solid rgba(74, 158, 255, 0.3);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+}
+
+.game-menu__title {
+    font-size: clamp(1.4rem, 3.4vw, 2.2rem);
+    font-weight: 800;
+    color: #f5f8ff;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 8px;
+}
+
+.game-menu__subtitle {
+    color: #93a4ba;
+    font-size: 0.95rem;
+    max-width: 640px;
+    margin: 0 auto;
+    line-height: 1.5;
+}
+
+.game-menu__section {
+    margin-bottom: 18px;
+}
+
+.game-menu__section-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.game-menu__section-head h2 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #dce8f8;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.game-menu__section-head h2 i {
+    color: #4a9eff;
+}
+
+.game-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-left: auto;
+}
+
+.game-tab {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    color: #a9b8cc;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.game-tab:hover {
+    color: #fff;
+    border-color: rgba(74, 158, 255, 0.45);
+}
+
+.game-tab.active {
+    background: linear-gradient(135deg, #4a9eff, #0066ff);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(74, 158, 255, 0.4);
+}
+
+.vehicle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+    gap: 10px;
+    max-height: 288px;
+    overflow-y: auto;
+    padding: 4px 6px 4px 2px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(74, 158, 255, 0.5) transparent;
+}
+
+.vehicle-grid::-webkit-scrollbar {
+    width: 8px;
+}
+
+.vehicle-grid::-webkit-scrollbar-thumb {
+    background: rgba(74, 158, 255, 0.45);
+    border-radius: 999px;
+}
+
+.vehicle-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    background: #101722;
+    border: 1px solid #1e2b3c;
+    border-radius: 14px;
+    padding: 8px;
+    cursor: pointer;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    text-align: left;
+    font-family: inherit;
+    color: inherit;
+}
+
+.vehicle-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(74, 158, 255, 0.5);
+}
+
+.vehicle-card.is-selected {
+    border-color: #4a9eff;
+    box-shadow: 0 0 0 1px #4a9eff, 0 10px 26px rgba(74, 158, 255, 0.25);
+    background: #101c2e;
+}
+
+.vehicle-card__thumb {
+    height: 66px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #eef2f7, #dfe6ef);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+.vehicle-card__thumb img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+    grid-area: 1 / 1;
+}
+
+.vehicle-card__thumb i {
+    font-size: 1.6rem;
+    color: #7c8ba1;
+    grid-area: 1 / 1;
+}
+
+.vehicle-card__name {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #e6eefb;
+    line-height: 1.25;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 1.9em;
+}
+
+.vehicle-card__type {
+    font-size: 0.63rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #6f8bab;
+}
+
+.vehicle-card__badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: #4a9eff;
+    color: #fff;
+    display: none;
+    place-items: center;
+    font-size: 0.6rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.vehicle-card.is-selected .vehicle-card__badge {
+    display: grid;
+}
+
+.environment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(158px, 1fr));
+    gap: 10px;
+}
+
+.environment-card {
+    position: relative;
+    border: 1px solid #1e2b3c;
+    border-radius: 14px;
+    padding: 13px;
+    cursor: pointer;
+    font-family: inherit;
+    color: inherit;
+    text-align: left;
+    overflow: hidden;
+    min-height: 98px;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    background: #0e1520;
+}
+
+.environment-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.9;
+    transition: opacity 0.2s ease;
+}
+
+.environment-card--field::before {
+    background: linear-gradient(135deg, rgba(68, 122, 58, 0.45), rgba(16, 32, 18, 0.2));
+}
+
+.environment-card--city::before {
+    background: linear-gradient(135deg, rgba(58, 74, 94, 0.55), rgba(14, 22, 34, 0.2));
+}
+
+.environment-card--motocross::before {
+    background: linear-gradient(135deg, rgba(150, 106, 62, 0.5), rgba(38, 24, 14, 0.2));
+}
+
+.environment-card--trail::before {
+    background: linear-gradient(135deg, rgba(44, 96, 66, 0.5), rgba(12, 30, 20, 0.2));
+}
+
+.environment-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(74, 158, 255, 0.5);
+}
+
+.environment-card.is-selected {
+    border-color: #4a9eff;
+    box-shadow: 0 0 0 1px #4a9eff, 0 10px 26px rgba(74, 158, 255, 0.22);
+}
+
+.environment-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.environment-card__icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: rgba(8, 13, 21, 0.55);
+    display: grid;
+    place-items: center;
+    color: #cfe4ff;
+    font-size: 1rem;
+    margin-bottom: 8px;
+}
+
+.environment-card__title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #f2f7ff;
+    margin-bottom: 3px;
+}
+
+.environment-card__desc {
+    font-size: 0.72rem;
+    color: #a9bcd4;
+    line-height: 1.35;
+}
+
+.game-menu__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.game-menu__selected {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.72rem;
+    color: #7f93ab;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+}
+
+.game-menu__selected strong {
+    font-size: 1.02rem;
+    color: #f2f7ff;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-top: 2px;
+    max-width: 480px;
+}
+
+.game-start {
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+/* ---------------- Pause ---------------- */
+
+.game-pause {
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(4, 8, 14, 0.72);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.game-pause__card {
+    width: min(440px, 100%);
+    text-align: center;
+    background: rgba(14, 20, 30, 0.96);
+    border: 1px solid rgba(74, 158, 255, 0.25);
+    border-radius: 20px;
+    padding: 30px 26px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+    animation: menuIn 0.35s ease;
+}
+
+.game-pause__kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #4a9eff;
+    margin-bottom: 10px;
+}
+
+.game-pause__card h2 {
+    font-size: 1.6rem;
+    color: #f5f8ff;
+    margin-bottom: 8px;
+}
+
+.game-pause__card p {
+    color: #93a4ba;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.game-pause__actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 20px 0 14px;
+}
+
+.game-pause__actions .btn {
+    cursor: pointer;
+    border: 2px solid transparent;
+    font-family: inherit;
+}
+
+.game-pause__hint {
+    font-size: 0.76rem !important;
+    color: #6c7f96 !important;
+}
+
+/* ---------------- Touch controls ---------------- */
+
+.touch-controls {
+    position: absolute;
+    inset: auto 0 0 0;
+    z-index: 15;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 0 16px 16px;
+    pointer-events: none;
+}
+
+.touch-controls__left,
+.touch-controls__right {
+    display: flex;
+    gap: 10px;
+    pointer-events: auto;
+}
+
+.touch-btn {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(10, 16, 26, 0.62);
+    color: #eaf2ff;
+    font-size: 1.25rem;
+    display: grid;
+    place-items: center;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: background 0.12s ease, transform 0.12s ease;
+}
+
+.touch-btn.is-pressed {
+    background: rgba(74, 158, 255, 0.55);
+    transform: scale(0.94);
+}
+
+.touch-btn--gas {
+    background: rgba(74, 158, 255, 0.28);
+    border-color: rgba(74, 158, 255, 0.6);
+}
+
+.touch-btn--hand {
+    background: rgba(255, 182, 72, 0.2);
+    border-color: rgba(255, 182, 72, 0.5);
+    color: #ffd28a;
+}
+
+/* Touch controls shown only when there is a touch / small screen */
+.touch-enabled .touch-controls {
+    display: flex;
+}
+
+/* ---------------- Help section ---------------- */
+
+.game-help {
+    padding: 46px 20px 56px;
+}
+
+.game-help__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+}
+
+.game-help__card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(74, 158, 255, 0.16);
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.game-help__card i {
+    font-size: 1.3rem;
+    color: #4a9eff;
+    margin-bottom: 10px;
+}
+
+.game-help__card h3 {
+    color: #eaf2ff;
+    font-size: 1rem;
+    margin-bottom: 6px;
+}
+
+.game-help__card p {
+    color: #8fa2b8;
+    font-size: 0.86rem;
+    line-height: 1.6;
+}
+
+.game-help kbd {
+    display: inline-block;
+    background: rgba(74, 158, 255, 0.14);
+    border: 1px solid rgba(74, 158, 255, 0.3);
+    border-bottom-width: 2px;
+    color: #cfe4ff;
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-family: 'Inter', monospace;
+    font-size: 0.75rem;
+    margin: 1px 1px;
+}
+
+/* ---------------- Responsive ---------------- */
+
+@media (max-width: 768px) {
+    .game-main {
+        padding-top: 70px;
+    }
+
+    .game-shell {
+        height: calc(100vh - 70px);
+    }
+
+    .game-menu {
+        padding: 12px 10px 18px;
+    }
+
+    .game-menu__card {
+        padding: 18px 14px;
+        border-radius: 18px;
+    }
+
+    .game-menu__subtitle {
+        display: none;
+    }
+
+    .vehicle-grid {
+        grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+        max-height: 232px;
+    }
+
+    .vehicle-card__thumb {
+        height: 54px;
+    }
+
+    .vehicle-card__name {
+        font-size: 0.7rem;
+    }
+
+    .environment-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .environment-card {
+        min-height: 88px;
+        padding: 11px;
+    }
+
+    .environment-card__desc {
+        display: none;
+    }
+
+    .game-tabs {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .game-menu__footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .game-start {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .hud-pill {
+        max-width: 60%;
+        font-size: 0.76rem;
+        padding: 7px 11px;
+    }
+
+    .hud-minimap {
+        width: 96px;
+        height: 96px;
+    }
+
+    .hud-speed {
+        min-width: 120px;
+        padding: 8px 12px 10px;
+    }
+
+    .hud-speed__value span {
+        font-size: 1.6rem;
+    }
+
+    .hud-stats {
+        display: none;
+    }
+
+    .hud-bottom {
+        padding-bottom: 76px;
+    }
+
+    .game-help {
+        padding: 34px 16px 44px;
+    }
+}
+
+@media (max-width: 420px) {
+    .vehicle-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .environment-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hud-btn {
+        width: 38px;
+        height: 38px;
+    }
+}

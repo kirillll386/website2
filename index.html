@@ -28,6 +28,12 @@
                     <a href="#motos" class="nav__link">Мотоциклы</a>
                 </li>
                 <li class="nav__item">
+                    <a href="#dirt" class="nav__link">Дерт-байки</a>
+                </li>
+                <li class="nav__item">
+                    <a href="game.html" class="nav__link">Игра</a>
+                </li>
+                <li class="nav__item">
                     <button type="button" class="nav__link nav__compare" id="navCompare" data-compare-open aria-label="Сравнить выбранные модели">
                         <i class="fas fa-scale-balanced"></i>
                         <span>Сравнить</span>
@@ -64,6 +70,10 @@
                         <a href="#cta" class="btn btn--secondary">
                             <span>Консультация</span>
                             <i class="fas fa-phone"></i>
+                        </a>
+                        <a href="game.html" class="btn btn--secondary">
+                            <span>Играть</span>
+                            <i class="fas fa-gamepad"></i>
                         </a>
                     </div>
                     <div class="hero__stats animate-fade-up delay-4">
@@ -126,7 +136,7 @@
         <section id="catalog" class="section catalog-top">
             <div class="container">
                 <div class="section__header animate-on-scroll">
-                    <h2 class="section__title">5 миров скорости</h2>
+                    <h2 class="section__title">6 миров скорости</h2>
                     <p class="section__subtitle">На ваш выбор</p>
                 </div>
                 <div class="catalog-top__grid">
@@ -195,6 +205,19 @@
                             </span>
                         </div>
                     </a>
+                    <a href="#dirt" class="catalog-top__card catalog-top__card--dirt animate-on-scroll delay-5">
+                        <div class="catalog-top__overlay"></div>
+                        <div class="catalog-top__content">
+                            <div class="catalog-top__icon">
+                                <i class="fas fa-bicycle"></i>
+                            </div>
+                            <h3 class="catalog-top__title">Дерт-байки</h3>
+                            <p class="catalog-top__text">Прыжки, памп-треки и улица</p>
+                            <span class="catalog-top__link">
+                                Смотреть коллекцию <i class="fas fa-arrow-right"></i>
+                            </span>
+                        </div>
+                    </a>
                 </div>
             </div>
         </section>
@@ -207,6 +230,8 @@
                     </div>
                     <h2 class="section__title">Тихая мощность</h2>
                     <p class="section__subtitle">Электрические мотоциклы для трейлов, города и бездорожья</p>
+                </div>
+                <div class="catalog-sort" data-sort-target="emotos-list">
                 </div>
                 <div id="emotos-list" class="cards-grid">
                     <!-- Контент будет добавлен позже -->
@@ -223,6 +248,8 @@
                     <h2 class="section__title">Вверх без усилий</h2>
                     <p class="section__subtitle">Электро-велосипеды для трейлов, гор и длинных маршрутов</p>
                 </div>
+                <div class="catalog-sort" data-sort-target="emtb-list">
+                </div>
                 <div id="emtb-list" class="cards-grid">
                     <!-- Контент будет добавлен позже -->
                 </div>
@@ -237,6 +264,8 @@
                     </div>
                     <h2 class="section__title">Город на скорости</h2>
                     <p class="section__subtitle">Компактные электросамокаты для быстрых поездок по городу</p>
+                </div>
+                <div class="catalog-sort" data-sort-target="escooters-list">
                 </div>
                 <div id="escooters-list" class="cards-grid">
                     <!-- Контент будет добавлен позже -->
@@ -253,6 +282,8 @@
                     <h2 class="section__title">Покорите любые трассы</h2>
                     <p class="section__subtitle">Модели для города, гор и шоссе с максимальной производительностью</p>
                 </div>
+                <div class="catalog-sort" data-sort-target="bikes-list">
+                </div>
                 <div id="bikes-list" class="cards-grid">
                     <!-- Контент будет добавлен позже -->
                 </div>
@@ -268,7 +299,26 @@
                     <h2 class="section__title">Адреналин в чистом виде</h2>
                     <p class="section__subtitle">Гоночные и внедорожные легенды для экстремальных впечатлений</p>
                 </div>
+                <div class="catalog-sort" data-sort-target="motos-list">
+                </div>
                 <div id="motos-list" class="cards-grid">
+                    <!-- Контент будет добавлен позже -->
+                </div>
+            </div>
+        </section>
+
+        <section id="dirt" class="section">
+            <div class="container">
+                <div class="section__header animate-on-scroll">
+                    <div class="section__label section__label--dirt">
+                        <i class="fas fa-bicycle"></i> Дерт-байки
+                    </div>
+                    <h2 class="section__title">Прыжки и трюки</h2>
+                    <p class="section__subtitle">Лёгкие и прочные дерт-байки для памп-треков, джампинга и улицы</p>
+                </div>
+                <div class="catalog-sort" data-sort-target="dirt-list">
+                </div>
+                <div id="dirt-list" class="cards-grid">
                     <!-- Контент будет добавлен позже -->
                 </div>
             </div>
@@ -367,6 +417,9 @@
                                 <button type="button" class="picker__switch-btn" data-type="escooter" aria-pressed="false">
                                     <i class="fas fa-bolt"></i> Электросамокат
                                 </button>
+                                <button type="button" class="picker__switch-btn" data-type="dirt" aria-pressed="false">
+                                    <i class="fas fa-bicycle"></i> Дерт-байк
+                                </button>
                             </div>
                         </div>
                         <button type="submit" class="btn btn--primary picker__submit">
@@ -404,6 +457,7 @@
                     <ul class="footer__list">
                         <li><a href="#bikes">Велосипеды</a></li>
                         <li><a href="#motos">Мотоциклы</a></li>
+                        <li><a href="#dirt">Дерт-байки</a></li>
                         <li><a href="#catalog">Все разделы</a></li>
                     </ul>
                 </div>
@@ -411,6 +465,7 @@
                     <h3 class="footer__title">Информация</h3>
                     <ul class="footer__list">
                         <li><a href="#about">О нас</a></li>
+                        <li><a href="game.html">Игра</a></li>
                         <li><a href="#cta">Консультация</a></li>
                         <li><a href="#home">Главная</a></li>
                     </ul>

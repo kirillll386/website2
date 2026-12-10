@@ -75,6 +75,10 @@ body {
     animation-delay: 0.8s;
 }
 
+.delay-5 {
+    animation-delay: 1s;
+}
+
 .animate-on-scroll {
     opacity: 0;
     transform: translateY(40px);
@@ -479,6 +483,12 @@ body {
     color: #74b6ff;
 }
 
+.section__label--dirt {
+    background: rgba(230, 126, 34, 0.1);
+    border-color: rgba(230, 126, 34, 0.3);
+    color: #f39c12;
+}
+
 .section__title {
     font-size: 2.8rem;
     text-align: center;
@@ -537,6 +547,22 @@ body {
 
 .catalog-top__card--moto {
     background: linear-gradient(135deg, #8b2635 0%, #a93226 50%, #e74c3c 100%);
+}
+
+.catalog-top__card--emoto {
+    background: linear-gradient(135deg, #4a235a 0%, #6c3483 50%, #9b59b6 100%);
+}
+
+.catalog-top__card--emtb {
+    background: linear-gradient(135deg, #0b5345 0%, #117a65 50%, #16a085 100%);
+}
+
+.catalog-top__card--escooter {
+    background: linear-gradient(135deg, #0a3d62 0%, #1b6ca8 50%, #4a9eff 100%);
+}
+
+.catalog-top__card--dirt {
+    background: linear-gradient(135deg, #7c3f00 0%, #b5651d 50%, #e67e22 100%);
 }
 
 .catalog-top__overlay {
@@ -609,6 +635,67 @@ body {
     grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
     gap: 2rem;
     margin-top: 3rem;
+}
+
+/* Price sorting */
+.catalog-sort {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 2.5rem;
+    padding: 0.6rem 0.8rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid #2a2a2a;
+    border-radius: 12px;
+}
+
+.catalog-sort + .cards-grid {
+    margin-top: 1.5rem;
+}
+
+.catalog-sort__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #8a8a8a;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.catalog-sort__options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.catalog-sort__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid #2a2a2a;
+    background: transparent;
+    color: #8a8a8a;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.catalog-sort__btn:hover {
+    color: #f5f5f5;
+    border-color: #3a3a3a;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.catalog-sort__btn.is-active {
+    background: rgba(74, 158, 255, 0.15);
+    border-color: rgba(74, 158, 255, 0.5);
+    color: #74b6ff;
 }
 
 .card {
@@ -732,6 +819,10 @@ body {
 
 .card__type--escooter {
     background: linear-gradient(135deg, #4a9eff, #0066ff);
+}
+
+.card__type--dirt {
+    background: linear-gradient(135deg, #e67e22, #b5651d);
 }
 
 .card__description {
@@ -1174,6 +1265,12 @@ body {
     box-shadow: 0 4px 15px rgba(74, 158, 255, 0.35);
 }
 
+.picker__switch-btn[data-type="dirt"].active {
+    background: linear-gradient(135deg, #e67e22, #b5651d);
+    color: white;
+    box-shadow: 0 4px 15px rgba(230, 126, 34, 0.35);
+}
+
 .picker__submit {
     justify-content: center;
     padding: 0.95rem 1.8rem;
@@ -1358,6 +1455,12 @@ body {
     background: rgba(74, 158, 255, 0.14);
     border-color: rgba(74, 158, 255, 0.35);
     color: #74b6ff;
+}
+
+.picker-item__tag--dirt {
+    background: rgba(230, 126, 34, 0.14);
+    border-color: rgba(230, 126, 34, 0.35);
+    color: #f39c12;
 }
 
 .picker-item__title {
